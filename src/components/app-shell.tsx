@@ -85,7 +85,7 @@ export function AppShell({ children, title, subtitle, right }: { children: React
                   return (
                     <li key={item.to}>
                       <Link
-                        to={item.to}
+                        to={item.to as never}
                         className={`group flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition ${
                           active
                             ? "bg-gradient-to-r from-primary/20 to-cyan/10 text-foreground shadow-[inset_0_0_0_1px_oklch(1_0_0_/_8%)]"
