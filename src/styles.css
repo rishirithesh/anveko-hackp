@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@source inline("bg-primary bg-cyan bg-emerald bg-amber bg-danger text-primary text-cyan text-emerald text-amber text-danger bg-primary/15 bg-cyan/15 bg-emerald/15 bg-amber/15 bg-danger/15 bg-primary/20 bg-cyan/20 bg-emerald/20 bg-amber/20 bg-danger/20 bg-primary/30 bg-cyan/30 bg-emerald/30 bg-amber/30 bg-danger/30 bg-primary/50 bg-cyan/50 bg-emerald/50 bg-amber/50 bg-danger/50 bg-primary/60 bg-cyan/60 bg-emerald/60 bg-amber/60 bg-danger/60 bg-primary/70 bg-cyan/70 bg-emerald/70 bg-amber/70 bg-danger/70 bg-primary/80 bg-cyan/80 bg-emerald/80 bg-amber/80 bg-danger/80 from-primary/25 from-cyan/25 from-emerald/25 from-amber/25 from-danger/25 ring-primary/40 ring-cyan/40 ring-emerald/40 ring-amber/40 ring-danger/40 border-primary/40 border-cyan/40 border-emerald/40 border-amber/40 border-danger/40");
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
