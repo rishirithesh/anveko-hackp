@@ -1,4 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import faviconUrl from "../../favicon.ico?url";
 import {
   LayoutDashboard,
   Upload,
@@ -62,7 +63,7 @@ export function AppShell({ children, title, subtitle, right }: { children: React
           <BrandMark />
           <div className="min-w-0">
             <div className="text-sm font-semibold tracking-tight">ANVEKO</div>
-            <div className="mono text-[10px] tracking-[0.18em] text-muted-foreground">INVESTIGATION OS · v4.2</div>
+            <div className="mono text-[10px] tracking-[0.18em] text-muted-foreground">SOUTH INDIA OS · v4.2</div>
           </div>
         </div>
 
@@ -118,8 +119,8 @@ export function AppShell({ children, title, subtitle, right }: { children: React
               <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald ring-2 ring-sidebar" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-xs font-medium">Det. M. Aksoy</div>
-              <div className="mono text-[10px] text-muted-foreground">CLR: TS/SCI · Unit 12</div>
+              <div className="truncate text-xs font-medium">Rishi R.</div>
+              <div className="mono text-[10px] text-muted-foreground">Prototype lead · South India</div>
             </div>
             <ShieldCheck className="h-4 w-4 text-emerald" />
           </div>
@@ -134,7 +135,7 @@ export function AppShell({ children, title, subtitle, right }: { children: React
               <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                 <span className="mono">CASE #A-2049-KP</span>
                 <ChevronRight className="h-3 w-3" />
-                <span>{subtitle ?? "Overview"}</span>
+                <span>{subtitle ?? "South India case overview"}</span>
               </div>
               <h1 className="mt-0.5 truncate text-lg font-semibold tracking-tight">{title}</h1>
             </div>
@@ -154,6 +155,9 @@ export function AppShell({ children, title, subtitle, right }: { children: React
           </div>
         </header>
         <main className="min-w-0 flex-1 px-6 py-6">{children}</main>
+        <footer className="border-t border-hairline px-6 py-3 text-[11px] text-muted-foreground">
+          ANVEKO prototype · Built by Rishi R. · Designed for Kerala and South India operations.
+        </footer>
       </div>
     </div>
   );
@@ -161,11 +165,8 @@ export function AppShell({ children, title, subtitle, right }: { children: React
 
 export function BrandMark({ size = 36 }: { size?: number }) {
   return (
-    <div className="relative grid place-items-center rounded-xl bg-gradient-to-br from-primary to-cyan shadow-glow" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 24 24" width={size * 0.55} height={size * 0.55} fill="none" stroke="currentColor" className="text-primary-foreground">
-        <path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z" strokeWidth="1.6" />
-        <path d="M9 12l2.2 2.2L15.5 10" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+    <div className="relative grid place-items-center overflow-hidden rounded-xl border border-white/10 bg-background/70 shadow-glow" style={{ width: size, height: size }}>
+      <img src={faviconUrl} alt="ANVEKO logo" width={size} height={size} className="h-full w-full object-contain p-1" />
       <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-white/20" />
     </div>
   );

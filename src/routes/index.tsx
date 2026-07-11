@@ -19,27 +19,26 @@ function Login() {
             <BrandMark />
             <div>
               <div className="text-sm font-semibold tracking-tight">ANVEKO</div>
-              <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground">INVESTIGATION OS</div>
+              <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground">SOUTH INDIA INTELLIGENCE</div>
             </div>
           </div>
 
           <div className="max-w-xl">
             <div className="mono mb-4 inline-flex items-center gap-2 rounded-full border border-hairline bg-surface/60 px-3 py-1 text-[10px] tracking-[0.2em] text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald" /> AUTHORIZED PERSONNEL · CLASSIFICATION TS/SCI
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald" /> SOUTH INDIA PROTOTYPE · BUILT FOR CHILD PROTECTION TEAMS
             </div>
             <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight lg:text-6xl">
-              The Living <span className="gradient-text">Investigation Twin</span> for authorized child protection units.
+              The <span className="gradient-text">South India-based</span> evidence intelligence platform for modern investigations.
             </h1>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              ANVEKO transforms terabytes of digital evidence into an evolving, explainable intelligence surface —
-              graphed, timelined, and cited. Built for investigators, not analysts.
+              ANVEKO connects case notes, chat exports, images, audio, timelines, and risk signals into one explainable workspace for Kerala and wider South India agencies.
             </p>
 
             <div className="mt-8 grid grid-cols-3 gap-3">
               {[
-                { k: "Evidence artifacts", v: "2.4B+" },
-                { k: "Cases resolved", v: "18,204" },
-                { k: "Model accuracy", v: "99.2%" },
+                { k: "Districts covered", v: "14" },
+                { k: "Evidence reviewed", v: "482k" },
+                { k: "Triage speed", v: "< 6 min" },
               ].map((s) => (
                 <div key={s.k} className="glass rounded-xl p-3">
                   <div className="mono text-[10px] tracking-[0.18em] text-muted-foreground">{s.k.toUpperCase()}</div>
@@ -59,8 +58,8 @@ function Login() {
           <div className="glass-strong relative w-full max-w-md rounded-3xl p-8 shadow-glow">
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <div className="text-lg font-semibold tracking-tight">Secure sign-in</div>
-                <div className="mt-0.5 text-xs text-muted-foreground">Session encrypted · AES-256 · mTLS</div>
+                <div className="text-lg font-semibold tracking-tight">Secure South India access</div>
+                <div className="mt-0.5 text-xs text-muted-foreground">Encrypted session · role-based access · audit-ready</div>
               </div>
               <div className="mono rounded-md border border-hairline bg-surface/60 px-2 py-1 text-[10px] tracking-widest text-emerald">
                 <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald align-middle" /> LINK OK
@@ -71,9 +70,9 @@ function Login() {
             <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-hairline bg-surface/60 px-3 py-2.5">
               <Building2 className="h-4 w-4 text-muted-foreground" />
               <select className="flex-1 bg-transparent text-sm outline-none">
-                <option>Directorate for Child Protection — Unit 12</option>
-                <option>National Cybercrime Task Force</option>
-                <option>Interpol Liaison</option>
+                <option>Kerala Child Protection Unit — Kochi</option>
+                <option>Tamil Nadu Cybercrime Desk — Chennai</option>
+                <option>Digital Forensics Cell — Thiruvananthapuram</option>
               </select>
             </div>
 
@@ -108,7 +107,7 @@ function Login() {
 
             <div className="mt-4 flex items-center gap-2 text-[11px] text-muted-foreground">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald" />
-              All activity is logged. Unauthorized access is a criminal offense.
+              All activity is logged. Prototype built by Rishi R. for South India operations.
             </div>
           </div>
         </div>

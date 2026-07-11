@@ -1,6 +1,7 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "anveko-investigation-os",
   "private": true,
+  "description": "ANVEKO is a South India-based investigation intelligence prototype for child protection teams.",
   "sideEffects": false,
   "type": "module",
   "scripts": {
