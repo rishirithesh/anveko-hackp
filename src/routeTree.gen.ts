@@ -15,6 +15,7 @@ import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as SuspectRouteImport } from './routes/suspect'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as PipelineRouteImport } from './routes/pipeline'
+import { Route as MobileRouteImport } from './routes/mobile'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as EvidenceRouteImport } from './routes/evidence'
 import { Route as DeepfakeRouteImport } from './routes/deepfake'
@@ -50,6 +51,11 @@ const ReportsRoute = ReportsRouteImport.update({
 const PipelineRoute = PipelineRouteImport.update({
   id: '/pipeline',
   path: '/pipeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobileRoute = MobileRouteImport.update({
+  id: '/mobile',
+  path: '/mobile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GraphRoute = GraphRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/deepfake': typeof DeepfakeRoute
   '/evidence': typeof EvidenceRoute
   '/graph': typeof GraphRoute
+  '/mobile': typeof MobileRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
   '/suspect': typeof SuspectRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/deepfake': typeof DeepfakeRoute
   '/evidence': typeof EvidenceRoute
   '/graph': typeof GraphRoute
+  '/mobile': typeof MobileRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
   '/suspect': typeof SuspectRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/deepfake': typeof DeepfakeRoute
   '/evidence': typeof EvidenceRoute
   '/graph': typeof GraphRoute
+  '/mobile': typeof MobileRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
   '/suspect': typeof SuspectRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/deepfake'
     | '/evidence'
     | '/graph'
+    | '/mobile'
     | '/pipeline'
     | '/reports'
     | '/suspect'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/deepfake'
     | '/evidence'
     | '/graph'
+    | '/mobile'
     | '/pipeline'
     | '/reports'
     | '/suspect'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/deepfake'
     | '/evidence'
     | '/graph'
+    | '/mobile'
     | '/pipeline'
     | '/reports'
     | '/suspect'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   DeepfakeRoute: typeof DeepfakeRoute
   EvidenceRoute: typeof EvidenceRoute
   GraphRoute: typeof GraphRoute
+  MobileRoute: typeof MobileRoute
   PipelineRoute: typeof PipelineRoute
   ReportsRoute: typeof ReportsRoute
   SuspectRoute: typeof SuspectRoute
@@ -228,6 +241,13 @@ declare module '@tanstack/react-router' {
       path: '/pipeline'
       fullPath: '/pipeline'
       preLoaderRoute: typeof PipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobile': {
+      id: '/mobile'
+      path: '/mobile'
+      fullPath: '/mobile'
+      preLoaderRoute: typeof MobileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/graph': {
@@ -282,6 +302,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeepfakeRoute: DeepfakeRoute,
   EvidenceRoute: EvidenceRoute,
   GraphRoute: GraphRoute,
+  MobileRoute: MobileRoute,
   PipelineRoute: PipelineRoute,
   ReportsRoute: ReportsRoute,
   SuspectRoute: SuspectRoute,
