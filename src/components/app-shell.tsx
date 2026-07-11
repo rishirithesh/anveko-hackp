@@ -21,7 +21,14 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-const nav = [
+type NavItem = {
+  to: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  shortcut?: string;
+  badge?: string;
+};
+const nav: { section: string; items: NavItem[] }[] = [
   { section: "Operations", items: [
     { to: "/command", label: "Command Center", icon: LayoutDashboard, shortcut: "G C" },
     { to: "/evidence", label: "Evidence Ingestion", icon: Upload, shortcut: "G E" },
@@ -43,6 +50,7 @@ const nav = [
     { to: "/mobile", label: "Field Companion", icon: Smartphone },
   ]},
 ];
+
 
 export function AppShell({ children, title, subtitle, right }: { children: ReactNode; title: string; subtitle?: string; right?: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
