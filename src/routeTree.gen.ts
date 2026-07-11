@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TwinRouteImport } from './routes/twin'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as PipelineRouteImport } from './routes/pipeline'
+import { Route as GraphRouteImport } from './routes/graph'
 import { Route as EvidenceRouteImport } from './routes/evidence'
 import { Route as CommandRouteImport } from './routes/command'
 import { Route as IndexRouteImport } from './routes/index'
@@ -29,6 +30,11 @@ const TimelineRoute = TimelineRouteImport.update({
 const PipelineRoute = PipelineRouteImport.update({
   id: '/pipeline',
   path: '/pipeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GraphRoute = GraphRouteImport.update({
+  id: '/graph',
+  path: '/graph',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EvidenceRoute = EvidenceRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/command': typeof CommandRoute
   '/evidence': typeof EvidenceRoute
+  '/graph': typeof GraphRoute
   '/pipeline': typeof PipelineRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/command': typeof CommandRoute
   '/evidence': typeof EvidenceRoute
+  '/graph': typeof GraphRoute
   '/pipeline': typeof PipelineRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/command': typeof CommandRoute
   '/evidence': typeof EvidenceRoute
+  '/graph': typeof GraphRoute
   '/pipeline': typeof PipelineRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -78,16 +87,25 @@ export interface FileRouteTypes {
     | '/'
     | '/command'
     | '/evidence'
+    | '/graph'
     | '/pipeline'
     | '/timeline'
     | '/twin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/command' | '/evidence' | '/pipeline' | '/timeline' | '/twin'
+  to:
+    | '/'
+    | '/command'
+    | '/evidence'
+    | '/graph'
+    | '/pipeline'
+    | '/timeline'
+    | '/twin'
   id:
     | '__root__'
     | '/'
     | '/command'
     | '/evidence'
+    | '/graph'
     | '/pipeline'
     | '/timeline'
     | '/twin'
@@ -97,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CommandRoute: typeof CommandRoute
   EvidenceRoute: typeof EvidenceRoute
+  GraphRoute: typeof GraphRoute
   PipelineRoute: typeof PipelineRoute
   TimelineRoute: typeof TimelineRoute
   TwinRoute: typeof TwinRoute
@@ -123,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/pipeline'
       fullPath: '/pipeline'
       preLoaderRoute: typeof PipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/graph': {
+      id: '/graph'
+      path: '/graph'
+      fullPath: '/graph'
+      preLoaderRoute: typeof GraphRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/evidence': {
@@ -153,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CommandRoute: CommandRoute,
   EvidenceRoute: EvidenceRoute,
+  GraphRoute: GraphRoute,
   PipelineRoute: PipelineRoute,
   TimelineRoute: TimelineRoute,
   TwinRoute: TwinRoute,
