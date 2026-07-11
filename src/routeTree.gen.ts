@@ -13,6 +13,7 @@ import { Route as ViewerRouteImport } from './routes/viewer'
 import { Route as TwinRouteImport } from './routes/twin'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as SuspectRouteImport } from './routes/suspect'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as MobileRouteImport } from './routes/mobile'
@@ -41,6 +42,11 @@ const TimelineRoute = TimelineRouteImport.update({
 const SuspectRoute = SuspectRouteImport.update({
   id: '/suspect',
   path: '/suspect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReportsRoute = ReportsRouteImport.update({
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/mobile': typeof MobileRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suspect': typeof SuspectRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/mobile': typeof MobileRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suspect': typeof SuspectRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/mobile': typeof MobileRoute
   '/pipeline': typeof PipelineRoute
   '/reports': typeof ReportsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suspect': typeof SuspectRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/mobile'
     | '/pipeline'
     | '/reports'
+    | '/sitemap.xml'
     | '/suspect'
     | '/timeline'
     | '/twin'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/mobile'
     | '/pipeline'
     | '/reports'
+    | '/sitemap.xml'
     | '/suspect'
     | '/timeline'
     | '/twin'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/mobile'
     | '/pipeline'
     | '/reports'
+    | '/sitemap.xml'
     | '/suspect'
     | '/timeline'
     | '/twin'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   MobileRoute: typeof MobileRoute
   PipelineRoute: typeof PipelineRoute
   ReportsRoute: typeof ReportsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuspectRoute: typeof SuspectRoute
   TimelineRoute: typeof TimelineRoute
   TwinRoute: typeof TwinRoute
@@ -227,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/suspect'
       fullPath: '/suspect'
       preLoaderRoute: typeof SuspectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reports': {
@@ -305,6 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   MobileRoute: MobileRoute,
   PipelineRoute: PipelineRoute,
   ReportsRoute: ReportsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuspectRoute: SuspectRoute,
   TimelineRoute: TimelineRoute,
   TwinRoute: TwinRoute,
