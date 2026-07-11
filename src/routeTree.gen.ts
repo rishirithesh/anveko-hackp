@@ -9,11 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TwinRouteImport } from './routes/twin'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as EvidenceRouteImport } from './routes/evidence'
 import { Route as CommandRouteImport } from './routes/command'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TwinRoute = TwinRouteImport.update({
+  id: '/twin',
+  path: '/twin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PipelineRoute = PipelineRouteImport.update({
   id: '/pipeline',
   path: '/pipeline',
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/command': typeof CommandRoute
   '/evidence': typeof EvidenceRoute
   '/pipeline': typeof PipelineRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/command': typeof CommandRoute
   '/evidence': typeof EvidenceRoute
   '/pipeline': typeof PipelineRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/command': typeof CommandRoute
   '/evidence': typeof EvidenceRoute
   '/pipeline': typeof PipelineRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/command' | '/evidence' | '/pipeline'
+  fullPaths: '/' | '/command' | '/evidence' | '/pipeline' | '/twin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/command' | '/evidence' | '/pipeline'
-  id: '__root__' | '/' | '/command' | '/evidence' | '/pipeline'
+  to: '/' | '/command' | '/evidence' | '/pipeline' | '/twin'
+  id: '__root__' | '/' | '/command' | '/evidence' | '/pipeline' | '/twin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,10 +76,18 @@ export interface RootRouteChildren {
   CommandRoute: typeof CommandRoute
   EvidenceRoute: typeof EvidenceRoute
   PipelineRoute: typeof PipelineRoute
+  TwinRoute: typeof TwinRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/twin': {
+      id: '/twin'
+      path: '/twin'
+      fullPath: '/twin'
+      preLoaderRoute: typeof TwinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pipeline': {
       id: '/pipeline'
       path: '/pipeline'
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommandRoute: CommandRoute,
   EvidenceRoute: EvidenceRoute,
   PipelineRoute: PipelineRoute,
+  TwinRoute: TwinRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
