@@ -13,6 +13,7 @@ import { Route as ViewerRouteImport } from './routes/viewer'
 import { Route as TwinRouteImport } from './routes/twin'
 import { Route as TimelineRouteImport } from './routes/timeline'
 import { Route as SuspectRouteImport } from './routes/suspect'
+import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as EvidenceRouteImport } from './routes/evidence'
@@ -39,6 +40,11 @@ const TimelineRoute = TimelineRouteImport.update({
 const SuspectRoute = SuspectRouteImport.update({
   id: '/suspect',
   path: '/suspect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PipelineRoute = PipelineRouteImport.update({
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/evidence': typeof EvidenceRoute
   '/graph': typeof GraphRoute
   '/pipeline': typeof PipelineRoute
+  '/reports': typeof ReportsRoute
   '/suspect': typeof SuspectRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/evidence': typeof EvidenceRoute
   '/graph': typeof GraphRoute
   '/pipeline': typeof PipelineRoute
+  '/reports': typeof ReportsRoute
   '/suspect': typeof SuspectRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/evidence': typeof EvidenceRoute
   '/graph': typeof GraphRoute
   '/pipeline': typeof PipelineRoute
+  '/reports': typeof ReportsRoute
   '/suspect': typeof SuspectRoute
   '/timeline': typeof TimelineRoute
   '/twin': typeof TwinRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/evidence'
     | '/graph'
     | '/pipeline'
+    | '/reports'
     | '/suspect'
     | '/timeline'
     | '/twin'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/evidence'
     | '/graph'
     | '/pipeline'
+    | '/reports'
     | '/suspect'
     | '/timeline'
     | '/twin'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/evidence'
     | '/graph'
     | '/pipeline'
+    | '/reports'
     | '/suspect'
     | '/timeline'
     | '/twin'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   EvidenceRoute: typeof EvidenceRoute
   GraphRoute: typeof GraphRoute
   PipelineRoute: typeof PipelineRoute
+  ReportsRoute: typeof ReportsRoute
   SuspectRoute: typeof SuspectRoute
   TimelineRoute: typeof TimelineRoute
   TwinRoute: typeof TwinRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/suspect'
       fullPath: '/suspect'
       preLoaderRoute: typeof SuspectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pipeline': {
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   EvidenceRoute: EvidenceRoute,
   GraphRoute: GraphRoute,
   PipelineRoute: PipelineRoute,
+  ReportsRoute: ReportsRoute,
   SuspectRoute: SuspectRoute,
   TimelineRoute: TimelineRoute,
   TwinRoute: TwinRoute,
